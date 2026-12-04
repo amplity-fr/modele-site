@@ -1,0 +1,7 @@
+# {{NOM_ENTREPRISE}} — https://{{DOMAINE}}
+# Tout le site est indexable ; seule la page d'erreur 404 est exclue
+# par sa propre balise robots.
+User-agent: *
+Allow: /
+
+Sitemap: https://{{DOMAINE}}/sitemap.xml

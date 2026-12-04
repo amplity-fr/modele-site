@@ -1,0 +1,31 @@
+{
+  "titre": "{{TITRE_CONTACT}}",
+  "libelleFleche": "{{SURTITRE_CONTACT}}",
+  "libelleTelephone": "Téléphone",
+  "libelleEmail": "E-mail",
+  "libelleHoraires": "Horaires",
+  "formulaire": {
+    "champNom": "Nom",
+    "champEmail": "E-mail",
+    "champTelephone": "Téléphone",
+    "mentionFacultatif": "(facultatif)",
+    "champSujet": "Objet de votre demande",
+    "choixIndecis": "Je ne sais pas encore",
+    "champMessage": "Message",
+    "consentementAvant": "J'accepte que mes informations soient utilisées pour être recontacté au sujet de ma demande, comme expliqué dans la ",
+    "consentementLien": "politique de confidentialité",
+    "consentementApres": ".",
+    "bouton": "Envoyer",
+    "boutonEnCours": "Envoi…",
+    "confirmation": "Merci pour votre message. Une réponse vous parviendra rapidement.",
+    "erreurChampVide": "Ce champ est nécessaire.",
+    "erreurCaseACocher": "Merci de cocher cette case.",
+    "erreurEmail": "Cette adresse e-mail semble incomplète.",
+    "erreurEnvoi": "L'envoi a échoué. Réessayez, ou écrivez-nous directement par e-mail.",
+    "erreurConnexion": "L'envoi n'a pas abouti : votre connexion semble interrompue. Réessayez dans un instant."
+  },
+  "email": "{{EMAIL}}",
+  "telephone": "{{TELEPHONE}}",
+  "telephoneLien": "{{TELEPHONE_INTERNATIONAL}}",
+  "horaires": "{{HORAIRES}}"
+}

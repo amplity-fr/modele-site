@@ -1,0 +1,16 @@
+---
+// Page d'erreur 404 : même en-tête et même pied de page que le reste du site.
+// Titre et phrase modifiables depuis /admin. Non indexée par Google.
+import Legal from '../layouts/Legal.astro';
+import contenu from '../donnees/page404.json';
+
+const txt = (v: unknown, repli = ''): string =>
+  typeof v === 'string' && v.trim() !== '' ? v : repli;
+---
+
+<Legal
+  title={txt(contenu.titre, 'Page introuvable')}
+  description="Cette page n'existe pas ou a été déplacée."
+  intro={txt(contenu.texte, "Cette page n'existe pas ou a été déplacée.")}
+  erreur
+/>

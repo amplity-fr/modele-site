@@ -1,0 +1,567 @@
+---
+// ═══════════════════════════════════════════════════════════════════════
+//  MODÈLE AMPLITY — page d'accueil, base technique neutre.
+//
+//  Tout le contenu visible vient des fichiers de src/donnees/, modifiables
+//  depuis /admin. Les réglages de référencement et de données structurées
+//  ci-dessous restent dans le code : ils ne sont PAS modifiables par le CMS.
+//  Remplacez chaque placeholder (forme {{…}}) à partir du formulaire de
+//  démarrage du client (voir PERSONNALISATION.md), puis posez le design demandé.
+// ═══════════════════════════════════════════════════════════════════════
+import '@fontsource/inter-tight/latin-300.css';
+import '@fontsource/inter-tight/latin-400.css';
+import '@fontsource/inter-tight/latin-500.css';
+import '@fontsource/inter-tight/latin-600.css';
+import woff600 from '@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2?url';
+import '../styles/global.css';
+
+// ── Contenu éditable depuis /admin ──
+import contenuEntete from '../donnees/entete.json';
+import contenuHero from '../donnees/hero.json';
+import contenuApropos from '../donnees/apropos.json';
+import contenuServices from '../donnees/services.json';
+import contenuAvis from '../donnees/avis.json';
+import contenuFaq from '../donnees/faq.json';
+import contenuContact from '../donnees/contact.json';
+import contenuPiedDePage from '../donnees/piedDePage.json';
+
+// Garde-fous : un champ vidé dans le CMS ne doit jamais interrompre le build.
+const txt = (v: unknown, repli = ''): string =>
+  typeof v === 'string' && v.trim() !== '' ? v : repli;
+const liste = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
+// ── En-tête : lien d'évitement, navigation et boutons ──
+const entete = {
+  lienEvitement: txt(contenuEntete.lienEvitement, 'Aller au contenu'),
+  appeler: txt(contenuEntete.appeler, 'Appeler'),
+  bouton: txt(contenuEntete.bouton, 'Me contacter'),
+  nav: [
+    { href: '#services', libelle: txt(contenuEntete.navServices, 'Services') },
+    { href: '#a-propos', libelle: txt(contenuEntete.navApropos, 'À propos') },
+    { href: '#avis', libelle: txt(contenuEntete.navAvis, 'Avis') },
+    { href: '#faq', libelle: txt(contenuEntete.navFaq, 'Questions') },
+    { href: '#contact', libelle: txt(contenuEntete.navContact, 'Contact') },
+  ],
+};
+
+// ── Hero ──
+const hero = {
+  fleche: txt(contenuHero.libelleFleche),
+  ligne1: txt(contenuHero.titreLigne1),
+  ligne2: txt(contenuHero.titreLigne2),
+  sousTitre: txt(contenuHero.sousTitre),
+  boutonPrincipal: txt(contenuHero.boutonPrincipal, 'Me contacter'),
+  boutonSecondaire: txt(contenuHero.boutonSecondaire, 'Voir les services'),
+};
+
+// ── À propos ──
+const apropos = {
+  titre: txt(contenuApropos.titre, 'À propos'),
+  paragraphes: txt(contenuApropos.texte).split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean),
+  signature: txt(contenuApropos.signature, ''),
+  photo: txt(contenuApropos.photo, ''),
+  photoAlt: txt(contenuApropos.photoAlt, ''),
+};
+
+// ── Services ──
+const services = {
+  titre: txt(contenuServices.titre),
+  fleche: txt(contenuServices.libelleFleche, ''),
+  bouton: txt(contenuServices.intituleBouton, 'Me contacter'),
+  liste: liste<{ nom: string; description: string; prix: string }>(contenuServices.services).map((s) => ({
+    nom: txt(s.nom),
+    description: txt(s.description),
+    prix: txt(s.prix, ''),
+  })),
+};
+
+// ── Avis ──
+const avis = {
+  titre: txt(contenuAvis.titre),
+  fleche: txt(contenuAvis.libelleFleche, ''),
+  bouton: txt(contenuAvis.intituleBouton, 'Voir les avis sur Google'),
+  lienGoogle: (() => {
+    const t = txt(contenuAvis.lienGoogle, '');
+    return /^https?:\/\//i.test(t) ? t : '';
+  })(),
+  liste: liste<{ note: number; texte: string; nom: string; activite: string; date: string }>(contenuAvis.avis).map((a) => ({
+    note: Math.min(5, Math.max(1, Math.round(Number(a.note)) || 5)),
+    texte: txt(a.texte),
+    nom: txt(a.nom),
+    activite: txt(a.activite, ''),
+  })),
+};
+
+// ── FAQ ──
+const faq = {
+  titre: txt(contenuFaq.titre),
+  fleche: txt(contenuFaq.libelleFleche, ''),
+  questions: liste<{ question: string; reponse: string }>(contenuFaq.questions).map((q) => ({
+    q: txt(q.question),
+    a: txt(q.reponse),
+  })),
+};
+
+// ── Contact ──
+const tel = txt(contenuContact.telephone, '');
+const telLink = txt(contenuContact.telephoneLien, '');
+const email = txt(contenuContact.email, '');
+const horaires = txt(contenuContact.horaires, '');
+const contact = {
+  titre: txt(contenuContact.titre),
+  fleche: txt(contenuContact.libelleFleche, ''),
+  libelleTelephone: txt(contenuContact.libelleTelephone, 'Téléphone'),
+  libelleEmail: txt(contenuContact.libelleEmail, 'E-mail'),
+  libelleHoraires: txt(contenuContact.libelleHoraires, 'Horaires'),
+};
+
+// Clé d'accès Web3Forms. Ce n'est pas un secret : elle est publique par
+// construction (lisible dans le code source de la page). Elle est écrite ici
+// pour que le formulaire fonctionne sans variable de build ;
+// PUBLIC_WEB3FORMS_KEY la remplace si elle est définie et non vide.
+// À remplacer par la clé du client (voir PERSONNALISATION.md).
+const CLE_WEB3FORMS = '{{CLE_WEB3FORMS}}';
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || CLE_WEB3FORMS;
+
+// ── Formulaire : intitulés et messages. Transmis au script par data-*. ──
+const f_ = (contenuContact as Record<string, any>).formulaire ?? {};
+const form = {
+  nom: txt(f_.champNom, 'Nom'),
+  email: txt(f_.champEmail, 'E-mail'),
+  telephone: txt(f_.champTelephone, 'Téléphone'),
+  facultatif: txt(f_.mentionFacultatif, ''),
+  sujet: txt(f_.champSujet, 'Objet de votre demande'),
+  indecis: txt(f_.choixIndecis, 'Je ne sais pas encore'),
+  message: txt(f_.champMessage, 'Message'),
+  consentementAvant: txt(f_.consentementAvant, ''),
+  consentementLien: txt(f_.consentementLien, 'politique de confidentialité'),
+  consentementApres: txt(f_.consentementApres, ''),
+  bouton: txt(f_.bouton, 'Envoyer'),
+  boutonEnCours: txt(f_.boutonEnCours, 'Envoi…'),
+  confirmation: txt(f_.confirmation, 'Merci pour votre message.'),
+  erreurChampVide: txt(f_.erreurChampVide, 'Ce champ est nécessaire.'),
+  erreurCaseACocher: txt(f_.erreurCaseACocher, 'Merci de cocher cette case.'),
+  erreurEmail: txt(f_.erreurEmail, 'Cette adresse e-mail semble incomplète.'),
+  erreurEnvoi: txt(f_.erreurEnvoi, "L'envoi a échoué. Réessayez."),
+  erreurConnexion: txt(f_.erreurConnexion, "L'envoi n'a pas abouti. Réessayez."),
+};
+
+// ── Pied de page ──
+const pied = {
+  mentionsLegales: txt(contenuPiedDePage.mentionsLegales, 'Mentions légales'),
+  confidentialite: txt(contenuPiedDePage.confidentialite, 'Politique de confidentialité'),
+  agence: txt(contenuPiedDePage.agence, ''),
+};
+
+// ── Référencement (non modifiable par le CMS) ──
+// À remplacer à partir du formulaire de démarrage.
+const base = Astro.site!;
+const url = new URL(Astro.url.pathname, base).href;
+const nomEntreprise = '{{NOM_ENTREPRISE}}';
+const titre = '{{TITRE_SEO}}';
+const description = '{{DESCRIPTION_SEO}}';
+const partage = new URL('/partage-1200x630.png', base).href;
+const partageAlt = '{{TEXTE_ALT_PARTAGE}}';
+
+// ── Données structurées : fiche d'établissement local (LocalBusiness) ──
+// Nom, métier, ville, téléphone, adresse / zone desservie, horaires et lien
+// vers la fiche Google. Les coordonnées reprennent celles de contact.json ;
+// les autres valeurs sont des placeholders à remplir ici.
+const ficheLocale: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${base}#entreprise`,
+  name: nomEntreprise,
+  description,
+  url: base.href,
+  image: partage,
+  logo: new URL('/partage-512.png', base).href,
+  // Métier / domaine d'activité principal.
+  slogan: '{{BASELINE}}',
+  // Coordonnées (reprises de contact.json).
+  ...(email ? { email } : {}),
+  ...(telLink ? { telephone: telLink } : {}),
+  // Adresse postale. Laissez areaServed seul si l'activité n'a pas d'adresse
+  // recevant du public.
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '{{ADRESSE_RUE}}',
+    postalCode: '{{CODE_POSTAL}}',
+    addressLocality: '{{VILLE}}',
+    addressCountry: 'FR',
+  },
+  areaServed: '{{ZONE_DESSERVIE}}',
+  // Horaires d'ouverture au format schema.org, ex. « Mo-Fr 09:00-18:00 ».
+  openingHours: '{{HORAIRES_SCHEMA}}',
+  priceRange: '{{FOURCHETTE_PRIX}}',
+  // Fiche Google : reprise du champ « Lien vers la fiche Google » des avis.
+  ...(avis.lienGoogle ? { sameAs: [avis.lienGoogle] } : {}),
+};
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={woff600} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={nomEntreprise} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={partage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={partageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titre} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={partage} />
+    <meta name="twitter:image:alt" content={partageAlt} />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ficheLocale)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{entete.lienEvitement}</a>
+
+    <!-- En-tête : logo, navigation, bouton d'appel (mobile) et contact -->
+    <header class="topbar">
+      <a class="brand" href="#haut" aria-label={`${nomEntreprise}, haut de page`}>
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <rect width="100" height="100" rx="22" fill="currentColor" />
+        </svg>
+        <span>{nomEntreprise}</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="topbar__nav">
+          {entete.nav.map((n) => (
+            <li><a href={n.href}>{n.libelle}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="topbar__actions">
+        {telLink && (
+          <a class="btn btn--ligne btn--sm" href={`tel:${telLink}`}>{entete.appeler}</a>
+        )}
+        <a class="btn btn--plein btn--sm" href="#contact">{entete.bouton}</a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- Hero -->
+      <section class="hero wrap" id="haut">
+        {hero.fleche && <p class="hero__sur">{hero.fleche}</p>}
+        <h1>{hero.ligne1} {hero.ligne2}</h1>
+        {hero.sousTitre && <p class="hero__sous">{hero.sousTitre}</p>}
+        <div class="hero__actions">
+          <a class="btn btn--plein" href="#contact">{hero.boutonPrincipal}</a>
+          <a class="btn btn--ligne" href="#services">{hero.boutonSecondaire}</a>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="section" id="services" aria-labelledby="services-t">
+        <div class="wrap">
+          <div class="sec-head">
+            {services.fleche && <span class="sur">{services.fleche}</span>}
+            <h2 id="services-t">{services.titre}</h2>
+          </div>
+          <div class="cartes">
+            {services.liste.map((s) => (
+              <article class="carte">
+                <h3>{s.nom}</h3>
+                {s.prix && <p class="carte__prix">{s.prix}</p>}
+                <p>{s.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- À propos -->
+      <section class="section" id="a-propos" aria-labelledby="apropos-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="apropos-t">{apropos.titre}</h2>
+          </div>
+          <div class:list={['apropos', 'apropos__grid', { 'has-photo': apropos.photo }]}>
+            <div class="apropos__texte">
+              {apropos.paragraphes.map((p) => <p>{p}</p>)}
+              {apropos.signature && <p class="apropos__sign">{apropos.signature}</p>}
+            </div>
+            {apropos.photo && (
+              <figure class="apropos__photo">
+                <img src={apropos.photo} alt={apropos.photoAlt} width="320" height="400" loading="lazy" />
+              </figure>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <!-- Avis -->
+      {avis.liste.length > 0 && (
+        <section class="section" id="avis" aria-labelledby="avis-t">
+          <div class="wrap">
+            <div class="sec-head">
+              {avis.fleche && <span class="sur">{avis.fleche}</span>}
+              <h2 id="avis-t">{avis.titre}</h2>
+            </div>
+            <ul class="avis-liste">
+              {avis.liste.map((a) => (
+                <li class="avis-item">
+                  <p class="avis-item__note" aria-label={`Note : ${a.note} sur 5`}>
+                    <span aria-hidden="true">{'★'.repeat(a.note)}{'☆'.repeat(5 - a.note)}</span>
+                  </p>
+                  <p class="avis-item__texte">{a.texte}</p>
+                  <p class="avis-item__nom">{a.nom}</p>
+                  {a.activite && <p class="avis-item__meta">{a.activite}</p>}
+                </li>
+              ))}
+            </ul>
+            {avis.lienGoogle && (
+              <p class="avis__lien">
+                <a class="btn btn--ligne btn--sm" href={avis.lienGoogle} target="_blank" rel="noopener">{avis.bouton}</a>
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-t">
+        <div class="wrap">
+          <div class="sec-head">
+            {faq.fleche && <span class="sur">{faq.fleche}</span>}
+            <h2 id="faq-t">{faq.titre}</h2>
+          </div>
+          <ul class="faq-liste">
+            {faq.questions.map((f) => (
+              <li class="faq-item">
+                <details>
+                  <summary>{f.q}</summary>
+                  <div class="faq-item__a"><p>{f.a}</p></div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact" aria-labelledby="contact-t">
+        <div class="wrap">
+          <div class="sec-head">
+            {contact.fleche && <span class="sur">{contact.fleche}</span>}
+            <h2 id="contact-t">{contact.titre}</h2>
+          </div>
+          <div class="contact__grid">
+            <ul class="infos">
+              {tel && (
+                <li>
+                  <span class="infos__k">{contact.libelleTelephone}</span>
+                  <a class="infos__v" href={`tel:${telLink}`}>{tel}</a>
+                </li>
+              )}
+              {email && (
+                <li>
+                  <span class="infos__k">{contact.libelleEmail}</span>
+                  <a class="infos__v" href={`mailto:${email}`}>{email}</a>
+                </li>
+              )}
+              {horaires && (
+                <li>
+                  <span class="infos__k">{contact.libelleHoraires}</span>
+                  <span class="infos__v">{horaires}</span>
+                </li>
+              )}
+            </ul>
+
+            {/* Les messages d'erreur voyagent par attributs data-* : le script
+                embarqué ne lit pas les variables ci-dessus. */}
+            <form
+              class="form"
+              data-form
+              novalidate
+              data-msg-vide={form.erreurChampVide}
+              data-msg-case={form.erreurCaseACocher}
+              data-msg-email={form.erreurEmail}
+              data-msg-envoi={form.erreurEnvoi}
+              data-msg-connexion={form.erreurConnexion}
+              data-msg-encours={form.boutonEnCours}
+            >
+              <input type="hidden" name="access_key" value={web3formsKey} />
+              <input type="hidden" name="subject" value={`Nouveau message — ${nomEntreprise}`} />
+              <input type="hidden" name="from_name" value={nomEntreprise} />
+              {/* Pot de miel : invisible pour les visiteurs, rempli par les robots. */}
+              <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <div class="field">
+                <label for="f-nom">{form.nom}</label>
+                <input id="f-nom" name="nom" type="text" autocomplete="name" required />
+                <p class="field__err" data-err-for="f-nom"></p>
+              </div>
+              <div class="field">
+                <label for="f-mail">{form.email}</label>
+                <input id="f-mail" name="email" type="email" autocomplete="email" required />
+                <p class="field__err" data-err-for="f-mail"></p>
+              </div>
+              <div class="field">
+                <label for="f-tel">{form.telephone} {form.facultatif && <span class="field__opt">{form.facultatif}</span>}</label>
+                <input id="f-tel" name="telephone" type="tel" autocomplete="tel" />
+                <p class="field__err" data-err-for="f-tel"></p>
+              </div>
+              <div class="field">
+                <label for="f-sujet">{form.sujet}</label>
+                <select id="f-sujet" name="sujet">
+                  <option value={form.indecis}>{form.indecis}</option>
+                  {services.liste.map((s) => <option value={s.nom}>{s.nom}</option>)}
+                </select>
+                <p class="field__err" data-err-for="f-sujet"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-msg">{form.message}</label>
+                <textarea id="f-msg" name="message" rows="4" required></textarea>
+                <p class="field__err" data-err-for="f-msg"></p>
+              </div>
+              <div class="field field--full field--check">
+                <input id="f-ok" name="consentement" type="checkbox" value="oui" required />
+                <label for="f-ok"
+                  >{form.consentementAvant}<a href="/confidentialite">{form.consentementLien}</a>{form.consentementApres}</label
+                >
+                <p class="field__err" data-err-for="f-ok"></p>
+              </div>
+              <div class="field--full form__foot">
+                <button class="btn btn--plein btn--bloc" type="submit" data-submit>{form.bouton}</button>
+                <p class="form__status" role="status" data-status></p>
+              </div>
+            </form>
+
+            <p class="form__done" data-done hidden tabindex="-1">{form.confirmation}</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="foot__brand" href="#haut">{nomEntreprise}</a>
+        <span class="foot__sep" aria-hidden="true">·</span>
+        {email && <a href={`mailto:${email}`}>{email}</a>}
+        <span class="foot__sep" aria-hidden="true">·</span>
+        {tel && <a href={`tel:${telLink}`}>{tel}</a>}
+        <span class="foot__sep" aria-hidden="true">·</span>
+        <a href="/mentions-legales">{pied.mentionsLegales}</a>
+        <span class="foot__sep" aria-hidden="true">·</span>
+        <a href="/confidentialite">{pied.confidentialite}</a>
+        {pied.agence && (
+          <Fragment>
+            <span class="foot__sep" aria-hidden="true">·</span>
+            <a href="https://amplity.fr" target="_blank" rel="noopener">{pied.agence}</a>
+          </Fragment>
+        )}
+      </div>
+    </footer>
+
+    <script>
+      // ── Formulaire de contact (Web3Forms) ──
+      const form = document.querySelector<HTMLFormElement>('[data-form]');
+      if (form) {
+        const status = form.querySelector<HTMLElement>('[data-status]')!;
+        const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+        const done = document.querySelector<HTMLElement>('[data-done]')!;
+        const fields = [
+          ...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+            'input:not([type=hidden]):not(.hp), textarea, select',
+          ),
+        ];
+
+        const dit = (cle: string, repli: string) => form.dataset[cle]?.trim() || repli;
+        const message = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+          if (el.validity.valueMissing)
+            return el.type === 'checkbox'
+              ? dit('msgCase', 'Merci de cocher cette case.')
+              : dit('msgVide', 'Ce champ est nécessaire.');
+          if (el.validity.typeMismatch && el.type === 'email')
+            return dit('msgEmail', 'Cette adresse e-mail semble incomplète.');
+          return '';
+        };
+        const show = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+          const box = form.querySelector<HTMLElement>(`[data-err-for="${el.id}"]`);
+          const msg = message(el);
+          if (box) box.textContent = msg;
+          el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          return !msg;
+        };
+
+        // Validation à la sortie du champ seulement, jamais au chargement.
+        fields.forEach((el) => {
+          el.addEventListener('blur', () => show(el));
+          el.addEventListener('input', () => {
+            const box = form.querySelector<HTMLElement>(`[data-err-for="${el.id}"]`);
+            if (box?.textContent) show(el);
+          });
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          status.textContent = '';
+          const ok = fields.map(show).every(Boolean);
+          if (!ok) {
+            form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+            return;
+          }
+
+          const key = (form.querySelector('[name="access_key"]') as HTMLInputElement).value;
+          if (!key || key.includes('{{')) {
+            status.textContent = "Le formulaire n'est pas encore relié : clé Web3Forms manquante.";
+            return;
+          }
+
+          button.disabled = true;
+          const label = button.textContent;
+          button.textContent = dit('msgEncours', 'Envoi…');
+          // Délai de garde : une requête sans réponse ne doit pas bloquer le bouton.
+          const arret = new AbortController();
+          const minuteur = window.setTimeout(() => arret.abort(), 15000);
+          try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: new FormData(form),
+              signal: arret.signal,
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.message ?? 'Envoi impossible');
+            form.hidden = true;
+            done.hidden = false;
+            done.focus?.();
+          } catch (err) {
+            status.textContent =
+              (err as Error)?.name === 'AbortError'
+                ? dit('msgConnexion', "L'envoi n'a pas abouti. Réessayez.")
+                : dit('msgEnvoi', "L'envoi a échoué. Réessayez.");
+          } finally {
+            window.clearTimeout(minuteur);
+            button.disabled = false;
+            button.textContent = label;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

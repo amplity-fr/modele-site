@@ -1,0 +1,38 @@
+{
+  "titre": "Politique de confidentialité",
+  "intro": "Dernière mise à jour : {{DATE_MISE_A_JOUR}}",
+  "rubriques": [
+    {
+      "titre": "Responsable du traitement",
+      "corps": "{{NOM_ENTREPRISE}}, {{ADRESSE}}, SIRET {{SIRET}}.\n\nPour toute question relative à vos données : {{EMAIL}}"
+    },
+    {
+      "titre": "Données collectées",
+      "corps": "Ce site ne collecte des données que lorsque vous remplissez le formulaire de contact. Les informations demandées sont : votre nom, votre adresse électronique, votre numéro de téléphone si vous choisissez de le renseigner, l'objet de votre demande et le contenu de votre message.\n\nAucune autre collecte n'a lieu. Le site n'utilise ni cookie de mesure d'audience, ni traceur publicitaire, ni outil d'analyse de la navigation. Aucun profilage n'est réalisé."
+    },
+    {
+      "titre": "Finalité et base légale",
+      "corps": "Les données transmises par le formulaire servent uniquement à répondre à votre demande et, le cas échéant, à établir une proposition commerciale.\n\nLa base légale de ce traitement est votre consentement, matérialisé par la case que vous cochez avant l'envoi du formulaire, ainsi que l'exécution de mesures précontractuelles prises à votre demande."
+    },
+    {
+      "titre": "Destinataires",
+      "corps": "Vos données sont adressées exclusivement à {{NOM_ENTREPRISE}}. Elles ne sont ni vendues, ni louées, ni transmises à des tiers à des fins commerciales.\n\nL'acheminement des messages du formulaire est assuré par Web3Forms, qui agit comme sous-traitant. Les messages reçus sont ensuite conservés dans la messagerie professionnelle hébergée par Infomaniak Network SA, en Suisse.\n\nLe site est hébergé par Cloudflare, Inc., dont les serveurs peuvent se situer hors de l'Union européenne. Les transferts éventuels sont encadrés par les clauses contractuelles types de la Commission européenne."
+    },
+    {
+      "titre": "Durée de conservation",
+      "corps": "Les messages reçus par le formulaire sont conservés trois ans à compter du dernier échange, puis supprimés.\n\nSi une relation contractuelle s'engage, les données nécessaires à son exécution et au respect des obligations comptables sont conservées selon les durées légales applicables."
+    },
+    {
+      "titre": "Vos droits",
+      "corps": "Conformément au règlement général sur la protection des données et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition au traitement de vos données, ainsi que d'un droit à la portabilité.\n\nVous pouvez exercer ces droits en écrivant à {{EMAIL}}. Une réponse vous sera apportée dans un délai d'un mois.\n\nSi vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la Commission nationale de l'informatique et des libertés, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, cnil.fr."
+    },
+    {
+      "titre": "Cookies",
+      "corps": "Ce site ne dépose aucun cookie nécessitant votre consentement. Seuls peuvent être déposés des cookies strictement techniques indispensables à son fonctionnement et à sa sécurité, qui ne permettent pas de vous identifier."
+    },
+    {
+      "titre": "Modification",
+      "corps": "Cette politique peut être modifiée pour tenir compte d'évolutions légales ou techniques. La date de dernière mise à jour figure en tête de page."
+    }
+  ]
+}

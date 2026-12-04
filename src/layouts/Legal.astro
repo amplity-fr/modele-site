@@ -1,0 +1,166 @@
+---
+// Gabarit des pages légales et de la page 404 : même en-tête et même pied de
+// page que l'accueil. Le contenu vient des fichiers de src/donnees/, modifiables
+// depuis /admin. Les métadonnées de référencement, elles, restent dans le code.
+import '@fontsource/inter-tight/latin-400.css';
+import '@fontsource/inter-tight/latin-500.css';
+import '@fontsource/inter-tight/latin-600.css';
+import woff600 from '@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2?url';
+import '../styles/global.css';
+import contenuContact from '../donnees/contact.json';
+import contenuEntete from '../donnees/entete.json';
+import contenuPiedDePage from '../donnees/piedDePage.json';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Rubriques des pages légales. */
+  sections?: { title: string; body: string }[];
+  /** Phrase unique, pour une page sans rubriques (404). */
+  intro?: string;
+  /** Page d'erreur : hors index, et sans URL canonique. */
+  erreur?: boolean;
+}
+
+const { title, description, sections = [], intro, erreur = false } = Astro.props;
+
+// Garde-fou commun : un champ vidé dans le CMS n'interrompt pas le build.
+const txt = (v: unknown, repli = ''): string =>
+  typeof v === 'string' && v.trim() !== '' ? v : repli;
+
+const entete = {
+  bouton: txt(contenuEntete.bouton, 'Me contacter'),
+};
+const pied = {
+  mentionsLegales: txt(contenuPiedDePage.mentionsLegales, 'Mentions légales'),
+  confidentialite: txt(contenuPiedDePage.confidentialite, 'Politique de confidentialité'),
+  agence: txt(contenuPiedDePage.agence, ''),
+  retourAccueil: txt(contenuPiedDePage.retourAccueil, "← Retour à l'accueil"),
+};
+const email = txt(contenuContact.email, '');
+const tel = txt(contenuContact.telephone, '');
+const telLink = txt(contenuContact.telephoneLien, '');
+
+// Mise en forme simple des corps de rubrique :
+//   · une ligne vide ouvre un paragraphe ;
+//   · un simple retour à la ligne reste dans le même paragraphe ;
+//   · un bloc dont toutes les lignes commencent par « - » devient une liste.
+type Morceau = { type: 'p'; lignes: string[] } | { type: 'ul'; points: string[] };
+const decouper = (corps: string): Morceau[] =>
+  corps
+    .split(/\n\s*\n/)
+    .map((bloc) => bloc.trim())
+    .filter(Boolean)
+    .map((bloc): Morceau => {
+      const lignes = bloc.split('\n').map((l) => l.trim()).filter(Boolean);
+      return lignes.every((l) => /^-\s+/.test(l))
+        ? { type: 'ul', points: lignes.map((l) => l.replace(/^-\s+/, '')) }
+        : { type: 'p', lignes: bloc.split('\n') };
+    });
+
+const base = Astro.site!;
+const url = new URL(Astro.url.pathname, base).href;
+// {{NOM_ENTREPRISE}} : nom affiché dans l'onglet et le partage. À remplacer.
+const nomEntreprise = '{{NOM_ENTREPRISE}}';
+const titre = `${title} — ${nomEntreprise}`;
+const partage = new URL('/partage-1200x630.png', base).href;
+const partageAlt = '{{TEXTE_ALT_PARTAGE}}';
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {!erreur && <link rel="canonical" href={url} />}
+    {/* Seule la page d'erreur reste hors index : elle n'a pas d'URL propre. */}
+    {erreur && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={woff600} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={nomEntreprise} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    {!erreur && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={partage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={partageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titre} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={partage} />
+    <meta name="twitter:image:alt" content={partageAlt} />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label={`${nomEntreprise}, retour à l'accueil`}>
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <rect width="100" height="100" rx="22" fill="currentColor" />
+        </svg>
+        <span>{nomEntreprise}</span>
+      </a>
+      <div class="topbar__actions">
+        <a class="btn btn--plein btn--sm" href="/#contact">{entete.bouton}</a>
+      </div>
+    </header>
+
+    <main class="legal wrap" id="contenu">
+      <h1>{title}</h1>
+      <div class="legal__body">
+        {intro && <p>{intro}</p>}
+        {sections.map((s) => (
+          <section>
+            <h2>{s.title}</h2>
+            {decouper(s.body).map((m) =>
+              m.type === 'ul' ? (
+                <ul class="legal__liste">
+                  {m.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  {m.lignes.map((ligne, i) => (i === 0 ? ligne : <Fragment><br />{ligne}</Fragment>))}
+                </p>
+              ),
+            )}
+          </section>
+        ))}
+      </div>
+      <p class="legal__back"><a href="/">{pied.retourAccueil}</a></p>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a class="foot__brand" href="/">{nomEntreprise}</a>
+        <span class="foot__sep" aria-hidden="true">·</span>
+        {email && <a href={`mailto:${email}`}>{email}</a>}
+        <span class="foot__sep" aria-hidden="true">·</span>
+        {tel && <a href={`tel:${telLink}`}>{tel}</a>}
+        <span class="foot__sep" aria-hidden="true">·</span>
+        <a href="/mentions-legales">{pied.mentionsLegales}</a>
+        <span class="foot__sep" aria-hidden="true">·</span>
+        <a href="/confidentialite">{pied.confidentialite}</a>
+        {pied.agence && (
+          <Fragment>
+            <span class="foot__sep" aria-hidden="true">·</span>
+            <a href="https://amplity.fr" target="_blank" rel="noopener">{pied.agence}</a>
+          </Fragment>
+        )}
+      </div>
+    </footer>
+  </body>
+</html>

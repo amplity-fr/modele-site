@@ -1,0 +1,23 @@
+---
+// Mentions légales. Le contenu vit dans src/donnees/mentionsLegales.json,
+// modifiable depuis /admin. Il engage le client : identité, adresse, SIRET,
+// coordonnées, hébergeur et clauses de responsabilité.
+import Legal from '../layouts/Legal.astro';
+import contenu from '../donnees/mentionsLegales.json';
+
+const txt = (v: unknown, repli = ''): string =>
+  typeof v === 'string' && v.trim() !== '' ? v : repli;
+const liste = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
+const sections = liste<{ titre: string; corps: string }>(contenu.rubriques)
+  .map((r) => ({ title: txt(r.titre), body: txt(r.corps) }))
+  .filter((r) => r.title || r.body);
+const intro = txt(contenu.intro);
+---
+
+<Legal
+  title={txt(contenu.titre, 'Mentions légales')}
+  description="Mentions légales : éditeur, hébergeur, propriété intellectuelle et conditions d'utilisation du site."
+  intro={intro || undefined}
+  sections={sections}
+/>

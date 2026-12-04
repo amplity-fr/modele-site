@@ -1,0 +1,22 @@
+{
+  "titre": "{{TITRE_SERVICES}}",
+  "libelleFleche": "{{SURTITRE_SERVICES}}",
+  "intituleBouton": "Me contacter",
+  "services": [
+    {
+      "nom": "{{SERVICE_1_NOM}}",
+      "description": "{{SERVICE_1_DESCRIPTION}}",
+      "prix": "{{SERVICE_1_PRIX}}"
+    },
+    {
+      "nom": "{{SERVICE_2_NOM}}",
+      "description": "{{SERVICE_2_DESCRIPTION}}",
+      "prix": "{{SERVICE_2_PRIX}}"
+    },
+    {
+      "nom": "{{SERVICE_3_NOM}}",
+      "description": "{{SERVICE_3_DESCRIPTION}}",
+      "prix": "{{SERVICE_3_PRIX}}"
+    }
+  ]
+}

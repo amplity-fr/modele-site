@@ -1,0 +1,15 @@
+{
+  "titre": "{{TITRE_AVIS}}",
+  "libelleFleche": "{{SURTITRE_AVIS}}",
+  "intituleBouton": "Voir les avis sur Google",
+  "lienGoogle": "",
+  "avis": [
+    {
+      "note": 5,
+      "texte": "{{AVIS_1_TEXTE}}",
+      "nom": "{{AVIS_1_NOM}}",
+      "activite": "{{AVIS_1_ACTIVITE}}",
+      "date": ""
+    }
+  ]
+}

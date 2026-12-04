@@ -1,0 +1,30 @@
+{
+  "titre": "Mentions légales",
+  "intro": "",
+  "rubriques": [
+    {
+      "titre": "Éditeur du site",
+      "corps": "Le site {{DOMAINE}} est édité par {{NOM_ENTREPRISE}}, {{STATUT_JURIDIQUE}}.\n\nAdresse : {{ADRESSE}}\nSIRET : {{SIRET}}\nTéléphone : {{TELEPHONE}}\nAdresse électronique : {{EMAIL}}\nTVA : {{TVA}}\n\nDirecteur de la publication : {{DIRECTEUR_PUBLICATION}}"
+    },
+    {
+      "titre": "Hébergement",
+      "corps": "Le site est hébergé par Cloudflare, Inc.\n101 Townsend Street, San Francisco, CA 94107, États-Unis\ncloudflare.com\n\nLe nom de domaine est enregistré auprès d'Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Genève, Suisse."
+    },
+    {
+      "titre": "Propriété intellectuelle",
+      "corps": "L'ensemble des contenus du site — textes, images, graphiques, logo, structure — est protégé par le droit de la propriété intellectuelle. Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable, est interdite."
+    },
+    {
+      "titre": "Données personnelles",
+      "corps": "Le traitement des données collectées par le formulaire de contact est décrit dans la politique de confidentialité."
+    },
+    {
+      "titre": "Responsabilité",
+      "corps": "Les informations publiées sur ce site sont fournies à titre indicatif et peuvent être modifiées à tout moment. L'éditeur ne saurait être tenu pour responsable d'une mauvaise utilisation du site ou d'informations devenues obsolètes."
+    },
+    {
+      "titre": "Liens externes",
+      "corps": "Le site peut contenir des liens vers des sites tiers. Leur contenu n'engage pas la responsabilité de l'éditeur."
+    }
+  ]
+}

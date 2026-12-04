@@ -1,0 +1,8 @@
+{
+  "libelleFleche": "{{BASELINE}}",
+  "titreLigne1": "{{TITRE_LIGNE_1}}",
+  "titreLigne2": "{{TITRE_LIGNE_2}}",
+  "sousTitre": "{{SOUS_TITRE}}",
+  "boutonPrincipal": "Me contacter",
+  "boutonSecondaire": "Voir les services"
+}

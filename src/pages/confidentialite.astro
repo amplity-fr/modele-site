@@ -1,0 +1,24 @@
+---
+// Politique de confidentialité. Le contenu vit dans
+// src/donnees/confidentialite.json, modifiable depuis /admin. Il engage le
+// client au titre du RGPD : responsable de traitement, sous-traitants, durées
+// de conservation et droits des personnes.
+import Legal from '../layouts/Legal.astro';
+import contenu from '../donnees/confidentialite.json';
+
+const txt = (v: unknown, repli = ''): string =>
+  typeof v === 'string' && v.trim() !== '' ? v : repli;
+const liste = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
+const sections = liste<{ titre: string; corps: string }>(contenu.rubriques)
+  .map((r) => ({ title: txt(r.titre), body: txt(r.corps) }))
+  .filter((r) => r.title || r.body);
+const intro = txt(contenu.intro);
+---
+
+<Legal
+  title={txt(contenu.titre, 'Politique de confidentialité')}
+  description="Politique de confidentialité : données collectées, finalités, durée de conservation et exercice de vos droits."
+  intro={intro || undefined}
+  sections={sections}
+/>

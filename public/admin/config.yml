@@ -1,0 +1,597 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  {{NOM_ENTREPRISE}} — configuration de Sveltia CMS
+#  Chaque rubrique ci-dessous correspond à une section du site. Le design,
+#  les animations, les couleurs, le logo et les métadonnées de référencement
+#  ne sont volontairement pas modifiables ici : ils font partie de la
+#  construction du site.
+# ═══════════════════════════════════════════════════════════════════════
+
+backend:
+  name: github
+  repo: '{{COMPTE_GITHUB}}/{{DEPOT}}'
+  branch: main
+
+  # Worker d'authentification sveltia-cms-auth, joint par son domaine
+  # personnalisé. C'est lui qui conduit la connexion GitHub depuis /admin.
+  # Cette adresse doit être identique à l'URL de rappel enregistrée dans
+  # l'application OAuth GitHub.
+  base_url: 'https://auth.{{DOMAINE}}'
+
+# Les modifications sont enregistrées directement sur la branche principale.
+publish_mode: simple
+
+site_url: 'https://{{DOMAINE}}'
+
+# Dépôt des images : les fichiers déposés arrivent dans public/medias
+# et sont appelés dans les pages par /medias/nom-du-fichier.
+media_folder: public/medias
+public_folder: /medias
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Une rubrique par page, puis une entrée par section, dans l'ordre où
+#  elles apparaissent sur le site.
+# ═══════════════════════════════════════════════════════════════════════
+collections:
+  # ╔═════════════════════════════════════════════════════════════════╗
+  # ║  PAGE D'ACCUEIL                                                 ║
+  # ╚═════════════════════════════════════════════════════════════════╝
+  - name: accueil
+    label: Page d’accueil
+    description: >-
+      Les sections de la page d’accueil, dans l’ordre où on les voit en
+      descendant. Le design, les couleurs, le logo et les réglages de
+      référencement ne sont pas modifiables ici.
+    files:
+      # ───────────────────────────── 0 ─────────────────────────────
+      - name: entete
+        label: 0 · En-tête et navigation
+        file: src/donnees/entete.json
+        format: json
+        description: >-
+          La barre du haut, présente sur toutes les pages. Les liens mènent
+          toujours aux mêmes sections : vous ne changez que leur intitulé.
+        fields:
+          - name: lienEvitement
+            label: Lien d’accessibilité, en tout début de page
+            widget: string
+            required: true
+            hint: 'Invisible à la souris. Il apparaît pour les personnes qui naviguent au clavier et permet de sauter la navigation.'
+          - name: navServices
+            label: Lien 1 — mène à la section « Services »
+            widget: string
+            required: true
+            hint: 'Un mot, 12 caractères maximum.'
+          - name: navApropos
+            label: Lien 2 — mène à la section « À propos »
+            widget: string
+            required: true
+            hint: 'Un mot, 12 caractères maximum.'
+          - name: navAvis
+            label: Lien 3 — mène à la section « Avis »
+            widget: string
+            required: true
+            hint: 'Un mot, 12 caractères maximum.'
+          - name: navFaq
+            label: Lien 4 — mène à la section « Questions fréquentes »
+            widget: string
+            required: true
+            hint: 'Un mot, 12 caractères maximum.'
+          - name: navContact
+            label: Lien 5 — mène à la section « Contact »
+            widget: string
+            required: true
+            hint: 'Un mot, 12 caractères maximum.'
+          - name: appeler
+            label: Bouton d’appel (affiché sur mobile)
+            widget: string
+            required: true
+            hint: 'Un mot, par exemple « Appeler ». Compose directement le numéro sur un téléphone.'
+          - name: bouton
+            label: Bouton principal de l’en-tête (mène au formulaire de contact)
+            widget: string
+            required: true
+            hint: 'Trois mots maximum, 24 caractères. Il s’affiche aussi sur les pages Mentions légales, Confidentialité et Page introuvable.'
+
+      # ───────────────────────────── 1 ─────────────────────────────
+      - name: hero
+        label: 1 · Haut de page
+        file: src/donnees/hero.json
+        format: json
+        fields:
+          - name: libelleFleche
+            label: Phrase d’accroche, au-dessus du titre
+            widget: string
+            required: false
+            hint: 'Environ 45 caractères. Laissée vide, la ligne disparaît.'
+          - name: titreLigne1
+            label: Titre, première ligne
+            widget: string
+            required: true
+            hint: '16 caractères environ.'
+          - name: titreLigne2
+            label: Titre, deuxième ligne
+            widget: string
+            required: false
+            hint: '16 caractères environ. Laissée vide, le titre tient sur une ligne.'
+          - name: sousTitre
+            label: Phrase d’introduction
+            widget: text
+            required: false
+            hint: 'Deux lignes environ, 150 caractères.'
+          - name: boutonPrincipal
+            label: Bouton de gauche (mène au formulaire de contact)
+            widget: string
+            required: true
+            hint: 'Trois mots maximum.'
+          - name: boutonSecondaire
+            label: Bouton de droite (mène aux services)
+            widget: string
+            required: true
+            hint: 'Trois mots maximum.'
+
+      # ───────────────────────────── 2 ─────────────────────────────
+      - name: services
+        label: 2 · Services
+        file: src/donnees/services.json
+        format: json
+        fields:
+          - name: titre
+            label: Titre de la section
+            widget: string
+            required: true
+            hint: '30 caractères environ.'
+          - name: libelleFleche
+            label: Surtitre, au-dessus du titre
+            widget: string
+            required: false
+            hint: 'Petit intitulé en capitales. Laissé vide, il disparaît.'
+          - name: intituleBouton
+            label: Intitulé du bouton (mène au contact)
+            widget: string
+            required: true
+            hint: 'Quatre mots maximum.'
+          - name: services
+            label: Les services
+            label_singular: un service
+            widget: list
+            required: true
+            min: 1
+            max: 12
+            summary: '{{fields.nom}}'
+            hint: 'Vous pouvez en ajouter, en retirer et les réordonner.'
+            fields:
+              - name: nom
+                label: Nom du service
+                widget: string
+                required: true
+                hint: 'Un ou deux mots, 40 caractères maximum.'
+              - name: description
+                label: Description
+                widget: text
+                required: true
+                hint: 'Trois à cinq lignes, environ 200 caractères.'
+              - name: prix
+                label: Prix ou mention de prix
+                widget: string
+                required: false
+                hint: 'Par exemple « À partir de 49 € » ou « Sur devis ». Laissé vide, aucun prix ne s’affiche.'
+
+      # ───────────────────────────── 3 ─────────────────────────────
+      - name: apropos
+        label: 3 · À propos
+        file: src/donnees/apropos.json
+        format: json
+        fields:
+          - name: titre
+            label: Titre de la section
+            widget: string
+            required: true
+            hint: '30 caractères environ.'
+          - name: texte
+            label: Votre présentation
+            widget: text
+            required: true
+            hint: 'Laissez une ligne vide entre deux paragraphes. Comptez 350 à 700 caractères.'
+          - name: signature
+            label: Signature sous le texte
+            widget: string
+            required: false
+            hint: 'Votre nom, affiché en gras sous le texte.'
+          - name: photo
+            label: Votre portrait
+            widget: image
+            required: false
+            media_folder: /public/medias
+            public_folder: /medias
+            hint: 'Facultatif. Format portrait 4:5, par exemple 800 × 1000 pixels. Sans photo, le texte s’affiche seul.'
+          - name: photoAlt
+            label: Description de la photo
+            widget: string
+            required: false
+            hint: 'Pour les personnes qui ne voient pas l’image. À remplir si vous déposez une photo.'
+
+      # ───────────────────────────── 4 ─────────────────────────────
+      - name: avis
+        label: 4 · Les avis
+        file: src/donnees/avis.json
+        format: json
+        fields:
+          - name: titre
+            label: Titre de la section
+            widget: string
+            required: true
+            hint: '30 caractères environ.'
+          - name: libelleFleche
+            label: Surtitre, au-dessus du titre
+            widget: string
+            required: false
+            hint: 'Laissé vide, il disparaît.'
+          - name: intituleBouton
+            label: Intitulé du bouton vers Google
+            widget: string
+            required: true
+            hint: 'Ne s’affiche que si le lien ci-dessous est renseigné. Cinq mots maximum.'
+          - name: lienGoogle
+            label: Lien vers la fiche Google
+            widget: string
+            required: false
+            pattern: ['^$|^https?://', 'L’adresse doit commencer par https://']
+            hint: 'Collez ici l’adresse de votre fiche Google. Sans elle, le bouton ne s’affiche pas.'
+          - name: avis
+            label: Les avis
+            label_singular: un avis
+            widget: list
+            required: false
+            min: 0
+            max: 24
+            summary: '{{fields.nom}} — {{fields.note}}/5'
+            hint: 'Tant que la liste est vide, la section n’apparaît pas sur le site. L’ordre d’affichage suit celui d’ici.'
+            fields:
+              - name: note
+                label: Note sur 5
+                widget: select
+                required: true
+                options: [1, 2, 3, 4, 5]
+                default: 5
+                hint: 'Un nombre entier d’étoiles, de 1 à 5.'
+              - name: texte
+                label: Texte de l’avis
+                widget: text
+                required: true
+                hint: 'Entre 150 et 350 caractères.'
+              - name: nom
+                label: Nom
+                widget: string
+                required: true
+                hint: 'Prénom et nom, ou prénom et initiale.'
+              - name: activite
+                label: Activité
+                widget: string
+                required: false
+                hint: 'Facultatif. Par exemple « Ébéniste ».'
+              - name: date
+                label: Date de l’avis
+                widget: datetime
+                required: false
+                date_format: 'DD/MM/YYYY'
+                time_format: false
+                picker_utc: false
+                format: 'YYYY-MM-DD'
+                hint: 'Facultatif.'
+
+      # ───────────────────────────── 5 ─────────────────────────────
+      - name: faq
+        label: 5 · Questions fréquentes
+        file: src/donnees/faq.json
+        format: json
+        fields:
+          - name: titre
+            label: Titre de la section
+            widget: string
+            required: true
+            hint: '30 caractères environ.'
+          - name: libelleFleche
+            label: Surtitre, au-dessus du titre
+            widget: string
+            required: false
+            hint: 'Laissé vide, il disparaît.'
+          - name: questions
+            label: Les questions
+            label_singular: une question
+            widget: list
+            required: true
+            min: 1
+            max: 20
+            summary: '{{fields.question}}'
+            hint: 'Ces questions servent aussi à Google : gardez des réponses complètes.'
+            fields:
+              - name: question
+                label: La question
+                widget: string
+                required: true
+                hint: 'Formulée comme la poserait un client, environ 60 caractères.'
+              - name: reponse
+                label: La réponse
+                widget: text
+                required: true
+                hint: 'Deux à quatre lignes, 200 caractères environ.'
+
+      # ───────────────────────────── 6 ─────────────────────────────
+      - name: contact
+        label: 6 · Contact et formulaire
+        file: src/donnees/contact.json
+        format: json
+        description: >-
+          Vos coordonnées et tous les intitulés du formulaire. L’adresse e-mail
+          et le téléphone alimentent aussi le pied de page de toutes les pages.
+        fields:
+          - name: titre
+            label: Titre de la section
+            widget: string
+            required: true
+            hint: '30 caractères environ.'
+          - name: libelleFleche
+            label: Surtitre, au-dessus du titre
+            widget: string
+            required: false
+            hint: 'Laissé vide, il disparaît.'
+          - name: libelleTelephone
+            label: Intitulé « Téléphone »
+            widget: string
+            required: true
+            hint: 'Un mot, 20 caractères maximum.'
+          - name: telephone
+            label: Téléphone, tel qu’il s’affiche
+            widget: string
+            required: true
+            hint: 'Avec les espaces, par exemple « 06 12 34 56 78 ».'
+          - name: telephoneLien
+            label: Téléphone, format international
+            widget: string
+            required: true
+            pattern: ['^\+[0-9]{6,15}$', 'Commencez par + puis le numéro sans espaces, par exemple +33612345678.']
+            hint: 'Sert au bouton d’appel sur mobile. Sans espaces, par exemple « +33612345678 ».'
+          - name: libelleEmail
+            label: Intitulé « E-mail »
+            widget: string
+            required: true
+            hint: 'Un mot, 20 caractères maximum.'
+          - name: email
+            label: Adresse e-mail
+            widget: string
+            required: true
+            pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Saisissez une adresse e-mail valide.']
+            hint: 'Affichée dans le bloc de contact et dans le pied de page de toutes les pages.'
+          - name: libelleHoraires
+            label: Intitulé « Horaires »
+            widget: string
+            required: true
+            hint: 'Un mot, 20 caractères maximum.'
+          - name: horaires
+            label: Horaires
+            widget: string
+            required: true
+            hint: 'Une ligne courte, 30 caractères environ.'
+          - name: formulaire
+            label: Le formulaire
+            widget: object
+            collapsed: true
+            required: true
+            hint: 'Les intitulés des champs et les messages affichés au visiteur. Les champs eux-mêmes font partie de la construction du site.'
+            fields:
+              - name: champNom
+                label: Intitulé du champ « Nom »
+                widget: string
+                required: true
+              - name: champEmail
+                label: Intitulé du champ « E-mail »
+                widget: string
+                required: true
+              - name: champTelephone
+                label: Intitulé du champ « Téléphone »
+                widget: string
+                required: true
+              - name: mentionFacultatif
+                label: Mention « (facultatif) », après Téléphone
+                widget: string
+                required: false
+              - name: champSujet
+                label: Intitulé de la liste déroulante « Objet »
+                widget: string
+                required: true
+                hint: 'Les choix proposés reprennent automatiquement les noms de la rubrique « Services ».'
+              - name: choixIndecis
+                label: Premier choix de la liste déroulante
+                widget: string
+                required: true
+              - name: champMessage
+                label: Intitulé du champ « Message »
+                widget: string
+                required: true
+              - name: consentementAvant
+                label: Case de consentement — texte avant le lien
+                widget: text
+                required: true
+                hint: 'Terminez par une espace : le lien se place juste après.'
+              - name: consentementLien
+                label: Case de consentement — texte du lien
+                widget: string
+                required: true
+                hint: 'Mène toujours à la page Politique de confidentialité.'
+              - name: consentementApres
+                label: Case de consentement — texte après le lien
+                widget: string
+                required: false
+                hint: 'Le plus souvent un simple point final.'
+              - name: bouton
+                label: Bouton d’envoi
+                widget: string
+                required: true
+              - name: boutonEnCours
+                label: Bouton pendant l’envoi
+                widget: string
+                required: true
+              - name: confirmation
+                label: Message de confirmation
+                widget: text
+                required: true
+                hint: 'Remplace le formulaire une fois le message parti.'
+              - name: erreurChampVide
+                label: Erreur — champ obligatoire laissé vide
+                widget: string
+                required: true
+              - name: erreurCaseACocher
+                label: Erreur — case de consentement non cochée
+                widget: string
+                required: true
+              - name: erreurEmail
+                label: Erreur — adresse e-mail mal formée
+                widget: string
+                required: true
+              - name: erreurEnvoi
+                label: Erreur — l’envoi a échoué
+                widget: text
+                required: true
+              - name: erreurConnexion
+                label: Erreur — connexion interrompue
+                widget: text
+                required: true
+
+      # ───────────────────────────── 7 ─────────────────────────────
+      - name: piedDePage
+        label: 7 · Pied de page
+        file: src/donnees/piedDePage.json
+        format: json
+        description: >-
+          Le pied de page de toutes les pages. L’adresse e-mail et le téléphone
+          qui y figurent se modifient dans « 6 · Contact et formulaire ».
+        fields:
+          - name: mentionsLegales
+            label: Intitulé du lien vers les mentions légales
+            widget: string
+            required: true
+            hint: 'Le lien mène toujours à la page Mentions légales.'
+          - name: confidentialite
+            label: Intitulé du lien vers la politique de confidentialité
+            widget: string
+            required: true
+          - name: agence
+            label: Mention de l’agence
+            widget: string
+            required: false
+            hint: 'Mène à amplity.fr. Laissée vide, la mention disparaît.'
+          - name: retourAccueil
+            label: Lien « Retour à l’accueil » des autres pages
+            widget: string
+            required: true
+            hint: 'Affiché en bas des pages Mentions légales, Confidentialité et Page introuvable.'
+
+  # ╔═════════════════════════════════════════════════════════════════╗
+  # ║  AUTRES PAGES                                                   ║
+  # ╚═════════════════════════════════════════════════════════════════╝
+  - name: pages
+    label: Autres pages
+    description: >-
+      Les pages en dehors de l’accueil. Les deux premières ont une valeur
+      juridique : ne les modifiez qu’en connaissance de cause.
+    files:
+      - name: mentionsLegales
+        label: Mentions légales
+        file: src/donnees/mentionsLegales.json
+        format: json
+        description: >-
+          ⚠ Ces textes ont une valeur juridique et engagent votre responsabilité.
+          Ne les modifiez qu’en connaissance de cause.
+        fields:
+          - name: titre
+            label: Titre de la page
+            widget: string
+            required: true
+            hint: 'Sert aussi de titre dans l’onglet du navigateur.'
+          - name: intro
+            label: Phrase d’introduction
+            widget: text
+            required: false
+            hint: 'Facultative. Laissée vide, elle n’apparaît pas.'
+          - name: rubriques
+            label: Les parties de la page
+            label_singular: une partie
+            widget: list
+            required: true
+            min: 1
+            max: 20
+            summary: '{{fields.titre}}'
+            hint: '⚠ Contenu à valeur juridique. Les parties s’affichent dans l’ordre d’ici.'
+            fields:
+              - name: titre
+                label: Titre de la partie
+                widget: string
+                required: true
+              - name: corps
+                label: Texte de la partie
+                widget: text
+                required: true
+                hint: >-
+                  ⚠ Texte à valeur juridique. Une ligne vide ouvre un nouveau
+                  paragraphe ; un bloc dont toutes les lignes commencent par un
+                  tiret et une espace devient une liste à puces.
+
+      - name: confidentialite
+        label: Politique de confidentialité
+        file: src/donnees/confidentialite.json
+        format: json
+        description: >-
+          ⚠ Ces textes ont une valeur juridique et engagent votre responsabilité
+          au titre du RGPD. Ne les modifiez qu’en connaissance de cause.
+        fields:
+          - name: titre
+            label: Titre de la page
+            widget: string
+            required: true
+            hint: 'Sert aussi de titre dans l’onglet du navigateur.'
+          - name: intro
+            label: Phrase d’introduction
+            widget: text
+            required: false
+            hint: 'C’est ici que figure la date de dernière mise à jour : pensez à la reprendre après chaque modification.'
+          - name: rubriques
+            label: Les parties de la page
+            label_singular: une partie
+            widget: list
+            required: true
+            min: 1
+            max: 20
+            summary: '{{fields.titre}}'
+            hint: '⚠ Contenu à valeur juridique. Les parties s’affichent dans l’ordre d’ici.'
+            fields:
+              - name: titre
+                label: Titre de la partie
+                widget: string
+                required: true
+              - name: corps
+                label: Texte de la partie
+                widget: text
+                required: true
+                hint: >-
+                  ⚠ Texte à valeur juridique. Une ligne vide ouvre un nouveau
+                  paragraphe ; un bloc dont toutes les lignes commencent par un
+                  tiret et une espace devient une liste à puces.
+
+      - name: page404
+        label: Page introuvable (404)
+        file: src/donnees/page404.json
+        format: json
+        description: >-
+          La page affichée quand un visiteur arrive sur une adresse qui n’existe
+          pas. Elle n’est pas référencée par Google.
+        fields:
+          - name: titre
+            label: Titre de la page
+            widget: string
+            required: true
+            hint: '30 caractères maximum.'
+          - name: texte
+            label: Phrase affichée sous le titre
+            widget: text
+            required: true
+            hint: 'Une ou deux phrases. Le lien « Retour à l’accueil » est ajouté automatiquement.'

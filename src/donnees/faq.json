@@ -1,0 +1,18 @@
+{
+  "titre": "{{TITRE_FAQ}}",
+  "libelleFleche": "{{SURTITRE_FAQ}}",
+  "questions": [
+    {
+      "question": "{{FAQ_1_QUESTION}}",
+      "reponse": "{{FAQ_1_REPONSE}}"
+    },
+    {
+      "question": "{{FAQ_2_QUESTION}}",
+      "reponse": "{{FAQ_2_REPONSE}}"
+    },
+    {
+      "question": "{{FAQ_3_QUESTION}}",
+      "reponse": "{{FAQ_3_REPONSE}}"
+    }
+  ]
+}
